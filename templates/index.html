@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Admission Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Student Admission Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>Student Admission Hub</h2>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#courses">Courses</a>
+        <a href="#colleges">Colleges</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Your Future Starts Here!</h1>
+        <p>Find the right college and course with the right admission guidance.</p>
+        <a class="btn" href="#enquiry">Enquire Now</a>
+    </div>
+</section>
+
+<section class="section" id="enquiry">
+    <h2>Student Enquiry Form</h2>
+    <p>Tell us what you are looking for. Our team can guide you.</p>
+
+    <form class="enquiry-form" action="/submit"
+     method="POST">
+        <input type="text" name="name" placeholder="Your Full Name" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <input type="email" name="email" placeholder="Email Address">
+        <select required>
+            <option value="">Select Course</option>
+            <option>Medical</option>
+            <option>Engineering</option>
+            <option>Pharmacy</option>
+            <option>Nursing</option>
+            <option>Law</option>
+            <option>Management</option>
+        </select>
+        <button type="submit">Submit Enquiry</button>
+    </form>
+</section>
+<div class="page-with-sides">
+    <!-- Left Side (Bam pashe 2ta photo) -->
+    <div class="side-photos">
+        <img src="{{ url_for('static', filename='images/student1.jpg') }}" alt="Student 1">
+        <img src="{{ url_for('static', filename='images/student2.jpg') }}" alt="Student 2">
+    </div>
+
+    <div class="main-content">
+<section class="section" id="services">
+    <h2>Our Services</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>College Selection</h3>
+            <p>Explore colleges according to your interests.</p>
+        </div>
+        <div class="card">
+            <h3>Course Guidance</h3>
+            <p>Get guidance to choose a suitable course.</p>
+        </div>
+        <div class="card">
+            <h3>Admission Support</h3>
+            <p>Understand the admission process step by step.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="courses">
+    <h2>Explore Courses</h2>
+    <div class="card-container">
+        <div class="card">Medical</div>
+        <div class="card">Engineering</div>
+        <div class="card">Pharmacy</div>
+        <div class="card">Nursing</div>
+        <div class="card">Law</div>
+        <div class="card">Management</div>
+    </div>
+</section>
+</div> <!-- main-content shesh -->
+
+    <!-- Right Side (Dan pashe 2ta photo) -->
+    <div class="side-photos">
+        <img src="{{ url_for('static', filename='images/student3.jpg') }}" alt="Student 3">
+        <img src="{{ url_for('static', filename='images/student4.jpg') }}" alt="Student 4">
+    </div>
+</div> <!-- page-with-sides shesh -->
+<section class="section" id="colleges">
+    <h2>Explore Our Colleges</h2>
+<div class="search-box">
+    <input type="text" id="searchInput"
+    placeholder="Search college by name...">
+</div>
+<div class="search-box">
+    <input type="text" id="courseSearch"
+    placeholder="Search by course (CSE, ECE, AI & ML...)">
+</div>
+    <div class="card-container">
+
+        <div class="card college-card"
+data-courses="CSE AI Data Science AI ML ECE EEE Mechanical Civil Biotechnology Chemical Cyber Security">
+    <img src="{{ url_for('static', filename='images/ramaiah.jpg') }}" alt="Ramaiah College">
+
+    <h3>Ramaiah Institute of Technology</h3>
+    <p>📍 Bengaluru, Karnataka</p>
+    <p>Private Autonomous Engineering College</p>
+
+    <a href="/college/ramaiah" class="college-btn">View Details</a>
+</div>
+
+        <div class="card college-card" data-courses="CSE Computer Science AI ML ECE Mechanical Civil Biotechnology MBBS BSc Nursing Bachelor of Physiotherapy BPT Medical Science Cardiac Care Technology Dialysis Therapy Technology Anaesthesia and Operation Theatre Technology Emergency Medical Technology Medical Laboratory Technology Medical Radiology and Imaging Technology Bachelor of Pharmacy BPharm Doctor of Pharmacy PharmD BBA Bachelor of Business Administration Business Analytics Hospitality Event Management Sports Management BCom Bachelor of Commerce ACCA CMA CFA CA Embedded Law BBA LLB BA LLB BCom LLB LLB Arts Humanities Performing Arts Economics Psychology Journalism Mass Communication">
+
+    <img src="{{ url_for('static', filename='images/pes.jpg') }}" alt="PES University">
+
+    <h3>PES University</h3>
+    <p>📍 Bengaluru, Karnataka</p>
+    <p>Private University</p>
+
+    <a href="/college/pes" class="college-btn">View Details</a>
+</div>
+
+        <div class="card college-card"
+        data-courses="CSE Computer Science AI ML ECE EEE Mechanical Civil Biotechnology Chemical Cyber Security">
+    <img src="{{ url_for('static', filename='images/bmsce.jpg') }}" alt="BMS College">
+
+    <h3>BMS College of Engineering</h3>
+    <p>📍 Bengaluru, Karnataka</p>
+    <p>Private Aided Autonomous Engineering College</p>
+
+    <a href="/college/bmsce" class="college-btn">View Details</a>
+</div>
+
+        <div class="card college-card"
+        data-courses="Artificial Intelligence Machine Learning AI ML Aeronautical Automobile Biotechnology Chemical Civil CSE Computer Science Computer Science Engineering CSBS Cyber Security Data Science IoT Computer Science Design EEE Electrical Electronics ECE Communication Information Science Instrumentation Mechanical Medical Electronics Telecommunication Robotics Blockchain">
+        <img src="{{ url_for('static', filename='images/dayananda.jpg') }}" alt="Dayananda Sagar College">
+
+    <h3>Dayananda Sagar College of Engineering</h3>
+    <p>📍 Bengaluru, Karnataka</p>
+    <p>Private Autonomous Engineering College</p>
+
+    <a href="/college/dsce" class="college-btn">View Details</a>
+</div>
+
+        <div class="card college-card">
+    <img src="{{ url_for('static', filename='images/rvce.jpg') }}" alt="RV College">
+
+    <h3>RV College of Engineering</h3>
+    <p>📍 Bengaluru, Karnataka</p>
+    <p>Private Autonomous Engineering College</p>
+
+    <a href="/college/rvce" class="college-btn">View Details</a>
+</div>
+
+        <div class="card college-card"
+        data-courses="AI ML Artificial Intelligence Machine Learning CSE Computer Science CSBS ECE Electronics EEE Electrical Mechanical Civil MBA MCA MTech Cyber Security VLSI">
+        <img src="{{ url_for('static', filename='images/bmsit.jpg') }}" alt="BMS Institute">
+
+    <h3>BMS Institute of Technology and Management</h3>
+    <p>📍 Bengaluru, Karnataka</p>
+    <p>Private Autonomous Engineering College</p>
+
+    <a href="/college/bmsit" class="college-btn">View Details</a>
+</div>
+
+    </div>
+</section>
+
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <h2>Contact Student Admission Hub</h2>
+    <p class="contact-subtitle">Get free admission counselling and step-by-step guidance today.</p>
+
+    <div class="contact-grid">
+        <div class="contact-card">
+            <h3>📞 Phone & WhatsApp</h3>
+            <p><a href="tel:+918259905352">+91 82599 05352</a></p>
+        </div>
+
+        <div class="contact-card">
+            <h3>✉️ Email Us</h3>
+            <p><a href="mailto:studentadmisionhub@gmail.com">studentadmisionhub@gmail.com</a></p>
+        </div>
+
+        <div class="contact-card">
+            <h3>🕒 Office Timing</h3>
+            <p>10:00 AM – 8:00 PM</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>📍 Office Address</h3>
+            <p>Old RMS Chawmuhani, Agartala<br>Tripura - 799001</p>
+        </div>
+    </div>
+
+    <!-- Direct Action Buttons -->
+    <div class="contact-buttons">
+        <a href="tel:+918259905352" class="btn-call">📞 Call Now</a>
+        <a href="https://wa.me/918259905352?text=Hello%20Student%20Admission%20Hub,%20I%20want%20admission%20counselling." target="_blank" class="btn-whatsapp">💬 Chat on WhatsApp</a>
+        <a href="mailto:studentadmisionhub@gmail.com" class="btn-email">✉️ Send Email</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <p><strong>Student Admission Hub</strong> | Old RMS Chawmuhani, Agartala, Tripura - 799001</p>
+    <p>Call/WhatsApp: <a href="tel:+918259905352">+91 82599 05352</a> | Email: <a href="mailto:studentadmisionhub@gmail.com">studentadmisionhub@gmail.com</a></p>
+    <p class="copyright">© 2026 Student Admission Hub. All Rights Reserved.</p>
+</footer>
+<script>
+document.getElementById("searchInput").addEventListener("input", function() {
+    let searchValue = this.value.toLowerCase();
+
+    let colleges = document.querySelectorAll(".college-card");
+
+    colleges.forEach(function(college) {
+        let collegeName = college.querySelector("h3").innerText.toLowerCase();
+
+        if (collegeName.includes(searchValue)) {
+            college.style.display = "";
+        } else {
+            college.style.display = "none";
+        }
+    });
+});
+</script>
+<script>
+document.getElementById("courseSearch").addEventListener("input", function() {
+    let searchValue = this.value.toLowerCase();
+
+    let colleges = document.querySelectorAll(".college-card");
+
+    colleges.forEach(function(college) {
+        let collegeInfo = (
+    college.innerText + " " + college.getAttribute("data-courses")
+).toLowerCase();
+
+        if (collegeInfo.includes(searchValue)) {
+            college.style.display = "";
+        } else {
+            college.style.display = "none";
+        }
+    });
+});
+</script>
+</body>
+</html>

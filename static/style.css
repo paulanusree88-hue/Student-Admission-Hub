@@ -1,0 +1,567 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #faf8ff;
+    color: #302044;
+}
+
+.navbar {
+    background: #51227d;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.navbar h2 {
+    font-size: 24px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 15px;
+}
+
+.navbar a:hover {
+    color: #e3c8ff;
+}
+
+.hero {
+    min-height: 390px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #51227d, #9870c5);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    max-width: 550px;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    background: white;
+    color: #51227d;
+    padding: 13px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #51227d;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.section > p {
+    margin-bottom: 25px;
+    color: #685777;
+}
+
+.enquiry-form {
+    background: white;
+    max-width: 650px;
+    margin: 25px auto 0;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 22px #51227d18;
+    display: grid;
+    gap: 15px;
+}
+
+.enquiry-form input,
+.enquiry-form select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d8c5ed;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+.enquiry-form input:focus,
+.enquiry-form select:focus {
+    border-color: #8149b4;
+}
+
+.enquiry-form button {
+    background: #51227d;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.enquiry-form button:hover {
+    background: #7138a3;
+}
+
+.card-container {
+    justify-content: center;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 15px;
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.college-card {
+    width: calc(33.33% - 15px);
+    min-width: 0;
+    flex: 0 0 calc(33.33% - 10px);
+}
+
+.card {
+    background: white;
+    width: 220px;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px #51227d15;
+    border-bottom: 4px solid #9b6ac5;
+    line-height: 1.6;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #51227d;
+    margin-bottom: 12px;
+}
+
+footer {
+    background: #35144f;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navbar a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero {
+        min-height: 300px;
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .section {
+        padding: 45px 6%;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
+#colleges .card-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+#colleges .college-card {
+    width: 100%;
+    flex: none;
+}
+/* College cards layout */
+#colleges .card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+#colleges .college-card {
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#colleges .college-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    #colleges .card-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    #colleges .card-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* Search Box Design */
+.search-box {
+    text-align: center;
+    margin: 25px auto;
+}
+
+.search-box input {
+    width: 60%;
+    max-width: 450px;
+    padding: 14px 18px;
+    border: 2px solid #673ab7;
+    border-radius: 25px;
+    outline: none;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(103, 58, 183, 0.15);
+}
+
+.search-box input:focus {
+    border-color: #512da8;
+    box-shadow: 0 0 8px rgba(103, 58, 183, 0.3);
+}
+/* Professional Modern Theme - Student Admission Hub */
+:root {
+    --primary: #1e3a8a;       /* Deep Navy Blue */
+    --primary-dark: #172554;
+    --accent: #2563eb;        /* Royal Blue */
+    --bg-light: #f8fafc;      /* Soft Off-White */
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --card-bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Navbar / Header */
+header, nav {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #ffffff;
+    padding: 16px 5%;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+/* Search Bar */
+input[type="text"], input[type="search"], #searchInput {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 18px;
+    border: 2px solid #cbd5e1;
+    border-radius: 30px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus, #searchInput:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* College Cards Container */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    padding: 20px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Individual College Card */
+.college-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 18px;
+}
+
+.college-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+}
+
+.college-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.college-card h3 {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 14px 16px 6px;
+}
+
+.college-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 2px 16px;
+}
+
+/* View Details Button */
+.college-btn {
+    display: inline-block;
+    margin: 14px 16px 0;
+    padding: 10px 18px;
+    background: var(--primary);
+    color: #ffffff !important;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    transition: background 0.3s ease;
+}
+
+.college-btn:hover {
+    background: var(--accent);
+}
+
+/* Footer */
+footer {
+    background: var(--primary-dark);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+/* Side-by-side layout with 2 photos on each side */
+/* Improved Side-by-side Layout - Student Admission Hub */
+.page-with-sides {
+    display: flex;
+    align-items: center;       /* Majhkhaney vertically align */
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px 2%;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+.side-photos {
+    width: 240px;              /* Ektu slim korlam jate majhkhaney jayga bare */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.side-photos img {
+    width: 100%;
+    height: 220px;             /* Chhoto & clean proportion */
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    border: 4px solid #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.side-photos img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.22);
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+/* Our Services card-gulo jate ek line-e 3ta thake */
+#services .card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 10px 0;
+}
+
+#services .card {
+    background: #ffffff;
+    padding: 18px 14px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+@media (max-width: 1000px) {
+    .side-photos {
+        display: none;
+    }
+    #services .card-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* Contact Section & Footer */
+.contact-section {
+    background: #f8fafc;
+    padding: 50px 5%;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.contact-section h2 {
+    color: #1e3a8a;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.contact-subtitle {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 30px auto;
+}
+
+.contact-card {
+    background: #ffffff;
+    padding: 22px 16px;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    border-top: 4px solid #d97706; /* Gold accent */
+}
+
+.contact-card h3 {
+    color: #1e3a8a;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.contact-card p,
+.contact-card a {
+    color: #334155;
+    font-size: 14px;
+    text-decoration: none;
+    line-height: 1.5;
+}
+
+.contact-card a:hover {
+    color: #1e3a8a;
+    text-decoration: underline;
+}
+
+/* Action Buttons */
+.contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.contact-buttons a {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #ffffff;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.contact-buttons a:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+}
+
+.btn-call {
+    background: #1e3a8a;
+}
+
+.btn-whatsapp {
+    background: #16a34a;
+}
+
+.btn-email {
+    background: #d97706;
+}
+
+/* Footer */
+.site-footer {
+    background: #0f172a;
+    color: #e2e8f0;
+    text-align: center;
+    padding: 24px 5%;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.site-footer a {
+    color: #fbbf24;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.site-footer .copyright {
+    margin-top: 8px;
+    color: #94a3b8;
+    font-size: 13px;
+}
