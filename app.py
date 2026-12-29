@@ -2,12 +2,13 @@ from flask import Flask, render_template, request
 import csv
 import os
 import smtplib
+import threading
 from email.message import EmailMessage
 from urllib.parse import quote
 
 app = Flask(__name__)
 
-# Automatic Email Alert Function
+# Background Email Alert Function (so the page never hangs)
 def send_email_alert(name, phone, email, course):
     mail_user = os.environ.get("MAIL_USER")
     mail_pass = os.environ.get("MAIL_PASS")
@@ -30,7 +31,7 @@ def send_email_alert(name, phone, email, course):
     )
 
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=10) as smtp:
             smtp.login(mail_user, mail_pass)
             smtp.send_message(msg)
         print("Email alert sent successfully!")
@@ -60,8 +61,10 @@ def submit():
 
         writer.writerow([name, phone, email, course])
 
-    # Send automatic email notification
-    send_email_alert(name, phone, email, course)
+    # Run email sending in the background so Thank You page loads instantly
+    threading.Thread(
+        target=send_email_alert, args=(name, phone, email, course)
+    ).start()
 
     # Create WhatsApp Click-to-Chat link
     wa_text = f"Hello, I am {name}. I submitted an admission enquiry for {course}. Phone: {phone}, Email: {email}"
