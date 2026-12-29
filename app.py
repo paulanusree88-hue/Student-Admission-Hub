@@ -1,45 +1,29 @@
 from flask import Flask, render_template, request
 import csv
 import os
-import smtplib
+import requests
 import threading
-from email.message import EmailMessage
 from urllib.parse import quote
 
 app = Flask(__name__)
 
 # Background Email Alert Function (so the page never hangs)
 def send_email_alert(name, phone, email, course):
-    mail_user = os.environ.get("MAIL_USER")
-    mail_pass = os.environ.get("MAIL_PASS")
-    receiver = os.environ.get("RECEIVER_EMAIL", mail_user)
-
-    if not mail_user or not mail_pass or not receiver:
-        print("Email credentials missing in environment variables.")
-        return
-
-    msg = EmailMessage()
-    msg["Subject"] = f"New Admission Enquiry: {name}"
-    msg["From"] = mail_user
-    msg["To"] = receiver
-    msg.set_content(
-        f"New Student Enquiry!\n\n"
-        f"Name: {name}\n"
-        f"Phone: {phone}\n"
-        f"Email: {email}\n"
-        f"Course: {course}\n"
-    )
-
+    url = "https://api.web3forms.com/submit"
+    payload = {
+        "access_key": "TOMAR_ACCESS_KEY_EKHANE_PASTE_KORO",
+        "subject": f"New Admission Enquiry: {name}",
+        "from_name": "Student Admission Hub",
+        "Name": name,
+        "Phone": phone,
+        "Email": email,
+        "Course": course,
+    }
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=10) as smtp:
-            smtp.login(mail_user, mail_pass)
-            smtp.send_message(msg)
-        print("Email alert sent successfully!")
+        response = requests.post(url, json=payload, timeout=10)
+        print("Web3Forms response:", response.status_code, response.text)
     except Exception as e:
         print("Email error:", e)
-
-
-@app.route("/")
 def home():
     return render_template("index.html")
 
