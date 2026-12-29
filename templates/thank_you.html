@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thank You - Student Admission Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 60px 20px;
+      background-color: #f4f6f9;
+    }
+    .card {
+      background: white;
+      max-width: 450px;
+      margin: auto;
+      padding: 35px 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    h2 { color: #222; margin-bottom: 10px; }
+    p { color: #555; line-height: 1.5; }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 14px 24px;
+      background-color: #25D366;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .back-link {
+      display: block;
+      margin-top: 18px;
+      color: #007bff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Thank you, {{ name }}!</h2>
+    <p>Your admission enquiry has been submitted successfully. We will contact you soon.</p>
+    <a href="{{ wa_link }}" class="btn">Send Details on WhatsApp</a>
+    <a href="/" class="back-link">← Back to Home</a>
+  </div>
+</body>
+</html>
