@@ -11,7 +11,7 @@ app = Flask(__name__)
 def send_email_alert(name, phone, email, course):
     url = "https://api.web3forms.com/submit"
     payload = {
-        "access_key": "TOMAR_ACCESS_KEY_EKHANE_PASTE_KORO",
+        "access_key": "007aa89d-b3d1-4cd0-a578-fa04ca3d4327",
         "subject": f"New Admission Enquiry: {name}",
         "from_name": "Student Admission Hub",
         "Name": name,
@@ -24,12 +24,9 @@ def send_email_alert(name, phone, email, course):
         print("Web3Forms response:", response.status_code, response.text)
     except Exception as e:
         print("Email error:", e)
-        @app.route("/")
+@app.route("/")
 def home():
     return render_template("index.html")
-
-
-
 @app.route("/submit", methods=["POST"])
 def submit():
     name = request.form.get("name", "")
