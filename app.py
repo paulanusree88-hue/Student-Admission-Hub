@@ -24,8 +24,10 @@ def send_email_alert(name, phone, email, course):
         print("Web3Forms response:", response.status_code, response.text)
     except Exception as e:
         print("Email error:", e)
+        @app.route("/")
 def home():
     return render_template("index.html")
+
 
 
 @app.route("/submit", methods=["POST"])
