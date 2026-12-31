@@ -34,8 +34,10 @@
     <h2>Student Enquiry Form</h2>
     <p>Tell us what you are looking for. Our team can guide you.</p>
 
-    <form class="enquiry-form" action="/submit"
-     method="POST">
+    <form class="enquiry-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="007aa89d-b3d1-4cd0-a578-fa04ca3d4372">
+    <input type="hidden" name="subject" value="New Admission Enquiry">
+    <input type="hidden" name="from_name" value="Student Admission Hub">
         <input type="text" name="name" placeholder="Your Full Name" required>
         <input type="tel" name="phone" placeholder="Phone Number" required>
         <input type="email" name="email" placeholder="Email Address">
