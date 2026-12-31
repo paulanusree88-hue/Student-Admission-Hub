@@ -20,7 +20,11 @@ def send_email_alert(name, phone, email, course):
         "Course": course,
     }
     try:
-        response = requests.post(url, json=payload, timeout=10)
+        headers = {
+            "User-Agent": "Mozilla/5.0",
+            "Accept": "application/json"
+        }
+        response = requests.post(url, json=payload, headers=headers, timeout=10)
         print("Web3Forms response:", response.status_code, response.text)
     except Exception as e:
         print("Email error:", e)
