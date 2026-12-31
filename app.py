@@ -88,7 +88,9 @@ def rvce():
 @app.route("/college/bmsit")
 def bmsit():
     return render_template("bmsit_details.html")
-
+@app.route("/thank-you")
+def thank_you():
+    return render_template("thank_you.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
