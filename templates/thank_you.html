@@ -48,5 +48,27 @@
     <a href="{{ wa_link }}" class="btn">Send Details on WhatsApp</a>
     <a href="/" class="back-link">← Back to Home</a>
   </div>
+  <script>
+window.addEventListener("DOMContentLoaded", function() {
+    const name = localStorage.getItem("enquiry_name") || "Student";
+    const phone = localStorage.getItem("enquiry_phone") || "";
+    const email = localStorage.getItem("enquiry_email") || "";
+    const course = localStorage.getItem("enquiry_course") || "";
+
+    const heading = document.querySelector("h2");
+    if (heading) {
+        heading.textContent = "Thank you, " + name + "!";
+    }
+
+    const message = "New Admission Enquiry\nName: " + name + "\nPhone: " + phone + "\nEmail: " + email + "\nCourse: " + course;
+    const whatsappUrl = "https://wa.me/918259905352?text=" + encodeURIComponent(message);
+
+    const waBtn = document.querySelector("a.btn");
+    if (waBtn) {
+        waBtn.href = whatsappUrl;
+        waBtn.target = "_blank";
+    }
+});
+</script>
 </body>
 </html>
